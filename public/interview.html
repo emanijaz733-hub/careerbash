@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mock Interview — CareerBash</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="interview">
+  <div id="navbar"></div>
+
+  <main class="app-main">
+    <div class="container iv-stage">
+      <!-- setup screen -->
+      <div id="ivSetup">
+        <div class="page-head" style="justify-content:center;text-align:center">
+          <div>
+            <span class="eyebrow">Mock interview</span>
+            <h1>Practice until it's <span class="dawn-text">boring</span></h1>
+            <p>8 questions · technical + HR mix · 2 minutes each. Rate your confidence after every answer.</p>
+          </div>
+        </div>
+
+        <div class="glass panel" style="margin-bottom:1.6rem">
+          <h2>Pick your track</h2>
+          <div class="career-pick" id="ivPick"><div class="skeleton"></div></div>
+        </div>
+
+        <div style="text-align:center">
+          <button class="btn btn-primary" id="ivStart">Start interview 🎤</button>
+          <p style="font-size:.8rem;color:var(--muted);margin-top:.8rem">Tip: answer out loud. Typing an outline is fine, but speaking builds the real skill.</p>
+        </div>
+      </div>
+
+      <!-- live interview (rendered by JS) -->
+      <div id="ivRun" style="display:none"></div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="/js/shared.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

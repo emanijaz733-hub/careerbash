@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — CareerBash</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="profile">
+  <div id="navbar"></div>
+
+  <main class="app-main">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Your profile</span>
+          <h1 id="pfName">…</h1>
+          <p id="pfEmail">…</p>
+        </div>
+        <button class="btn btn-primary" id="analyzeBtn">🧠 Analyze my skills</button>
+      </div>
+
+      <!-- analysis output -->
+      <div class="glass panel" style="margin-bottom:1.4rem">
+        <h2>🔬 Latest analysis</h2>
+        <div id="analysisResult" class="empty">
+          <span class="e-icon">🧠</span>
+          Upload a resume and/or link GitHub below, then hit <b>Analyze my skills</b>.
+        </div>
+      </div>
+
+      <!-- career goal -->
+      <div class="glass panel" style="margin-bottom:1.4rem">
+        <h2>🎯 Career goal</h2>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Everything — gap analysis, recommendations, roadmap, interview questions — is tuned to this choice.</p>
+        <div class="career-pick" id="careerPick"><div class="skeleton"></div></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.4rem">
+        <!-- resume upload -->
+        <div class="glass panel">
+          <h2>📄 Resume</h2>
+          <div class="dropzone" id="resumeZone" data-label="Drop your resume PDF here or <b>browse</b> · max 5 MB">
+            Drop your resume PDF here or <b>browse</b> · max 5 MB
+          </div>
+          <input type="file" id="resumeInput" accept="application/pdf" hidden>
+        </div>
+
+        <!-- certificate upload -->
+        <div class="glass panel">
+          <h2>🏅 Certificates</h2>
+          <div class="dropzone" id="certZone" data-label="Drop certificate PDFs here or <b>browse</b> · max 5 MB">
+            Drop certificate PDFs here or <b>browse</b> · max 5 MB
+          </div>
+          <input type="file" id="certInput" accept="application/pdf" hidden>
+        </div>
+      </div>
+
+      <!-- uploaded files -->
+      <div class="glass panel" style="margin-bottom:1.4rem">
+        <h2>📂 Uploaded files</h2>
+        <div id="uploadList"><div class="skeleton"></div></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- github -->
+        <div class="glass panel">
+          <h2>🐙 GitHub profile</h2>
+          <form id="githubForm">
+            <div class="field">
+              <label for="githubUrl">Profile URL</label>
+              <input id="githubUrl" type="url" placeholder="https://github.com/username">
+              <div class="hint">Public repos only — no login or token needed.</div>
+              <div class="error-msg"></div>
+            </div>
+            <button type="submit" class="btn btn-ghost btn-sm">Save GitHub link</button>
+          </form>
+        </div>
+
+        <!-- add project -->
+        <div class="glass panel">
+          <h2>🛠️ Add a project</h2>
+          <form id="projectForm">
+            <div class="field">
+              <label for="pjTitle">Title</label>
+              <input id="pjTitle" type="text" placeholder="Phishing Email Detector" required minlength="3">
+            </div>
+            <div class="field">
+              <label for="pjStack">Tech stack</label>
+              <input id="pjStack" type="text" placeholder="Python, scikit-learn, Tkinter">
+            </div>
+            <div class="field">
+              <label for="pjDesc">Short description</label>
+              <textarea id="pjDesc" rows="2" placeholder="What does it do, and what did you build yourself?"></textarea>
+            </div>
+            <div class="field">
+              <label for="pjLink">Link (optional)</label>
+              <input id="pjLink" type="url" placeholder="https://github.com/you/project">
+            </div>
+            <button type="submit" class="btn btn-ghost btn-sm">Add project</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- project list -->
+      <div class="glass panel" style="margin-top:1.4rem">
+        <h2>📦 Your projects</h2>
+        <div id="projectList"><div class="skeleton"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="/js/shared.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

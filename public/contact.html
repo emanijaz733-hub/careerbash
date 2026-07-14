@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — CareerBash</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="contact">
+  <div id="navbar"></div>
+
+  <main class="app-main">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem);margin:.8rem 0 1rem">Talk to us. We read everything.</h2>
+          <p style="color:var(--muted)">Found a bug, want a new career track, or just want to say your readiness score made your day? Send it over.</p>
+          <div style="margin-top:2rem;display:flex;flex-direction:column;gap:.8rem;font-size:.92rem">
+            <span>📧 <b>hello@careerbash.app</b></span>
+            <span>🐙 <b>github.com/careerbash</b></span>
+            <span>📍 Lahore, Pakistan</span>
+          </div>
+        </div>
+
+        <form id="contactForm" class="glass auth-card reveal" style="width:100%">
+          <div class="field">
+            <label for="cName">Your name</label>
+            <input id="cName" type="text" placeholder="Ada Lovelace" autocomplete="name">
+            <div class="error-msg"></div>
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input id="cEmail" type="email" placeholder="you@example.com" autocomplete="email">
+            <div class="error-msg"></div>
+          </div>
+          <div class="field">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" rows="5" placeholder="What's on your mind?"></textarea>
+            <div class="error-msg"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send message</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="/js/shared.js"></script>
+  <script>
+    // simple client-side validation + friendly confirmation
+    document.addEventListener('cb:ready', () => {
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('cName');
+        const email = document.getElementById('cEmail');
+        const msg = document.getElementById('cMsg');
+        let ok = true;
+        const set = (input, m) => {
+          input.closest('.field').classList.toggle('invalid', !!m);
+          input.closest('.field').querySelector('.error-msg').textContent = m || '';
+          if (m) ok = false;
+        };
+        set(name, name.value.trim().length < 2 ? 'Please tell us your name.' : '');
+        set(email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value) ? 'Enter a valid email.' : '');
+        set(msg, msg.value.trim().length < 10 ? 'Give us at least a sentence 🙂' : '');
+        if (!ok) return;
+        form.reset();
+        toast('Message sent — we\u2019ll get back to you soon! 💌', 'success');
+      });
+    });
+  </script>
+</body>
+</html>

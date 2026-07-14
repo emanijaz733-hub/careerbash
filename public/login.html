@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in — CareerBash</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="login">
+  <div id="navbar"></div>
+
+  <main class="auth-page">
+    <form id="loginForm" class="glass auth-card" novalidate>
+      <span class="eyebrow">Welcome back</span>
+      <h1 style="margin-top:.7rem">Pick up where you <span class="dawn-text">left off</span></h1>
+      <p>Your roadmap has been waiting for you.</p>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+        <div class="error-msg"></div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+        <div class="error-msg"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      <p class="auth-alt">New here? <a href="/signup">Create an account</a></p>
+    </form>
+  </main>
+
+  <script src="/js/shared.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

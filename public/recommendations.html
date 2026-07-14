@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendations — CareerBash</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="recommendations">
+  <div id="navbar"></div>
+
+  <main class="app-main">
+    <div class="container" id="recBody">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Personalized for you</span>
+          <h1 id="recCareer">Loading your plan…</h1>
+          <p>Ranked by what closes your skill gaps fastest.</p>
+        </div>
+        <div class="searchbar">
+          <input type="search" id="recSearch" placeholder="Search courses & projects…" aria-label="Search recommendations">
+        </div>
+      </div>
+
+      <!-- skill gap -->
+      <div class="glass panel reveal in" style="margin-bottom:2rem">
+        <h2>🧩 Your skill gap</h2>
+        <div id="gapWrap"><div class="skeleton"></div></div>
+      </div>
+
+      <!-- courses -->
+      <div class="section-head" style="margin-bottom:1.2rem">
+        <h2 style="font-size:1.3rem">📚 Courses & certifications</h2>
+      </div>
+      <div class="grid-3" id="courseGrid" style="margin-bottom:2.6rem"><div class="skeleton"></div></div>
+
+      <!-- projects -->
+      <div class="section-head" style="margin-bottom:1.2rem">
+        <h2 style="font-size:1.3rem">🛠️ Projects worth building</h2>
+      </div>
+      <div class="grid-3" id="projectGrid" style="margin-bottom:1rem"><div class="skeleton"></div></div>
+
+      <div class="empty" id="noResults" style="display:none">
+        <span class="e-icon">🔍</span>Nothing matches that search — try a skill name like "Python" or "React".
+      </div>
+
+      <!-- roadmap -->
+      <div class="glass panel" style="margin-top:2.4rem">
+        <h2>🗺️ Your 12-month roadmap</h2>
+        <div class="roadmap" id="roadmap" style="margin-top:1.4rem"><div class="skeleton"></div></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+  <script src="/js/shared.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
