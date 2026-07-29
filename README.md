@@ -1,8 +1,8 @@
-# 🚀 CareerBash
+#  CareerBash
 
 AI-powered career guidance platform — resume analysis, GitHub skill detection, personalized recommendations, career roadmaps, and mock interviews. Built with **HTML, CSS, JavaScript, Node.js (Express), and MySQL**.
 
-## ✨ Features
+##  Features
 
 - **Auth** — Sign up / Login / Logout with bcrypt-hashed passwords, JWT in httpOnly cookies, and a live password strength meter (uppercase + lowercase + number + special char + 8 chars)
 - **Client + server validation** on every form
@@ -16,7 +16,7 @@ AI-powered career guidance platform — resume analysis, GitHub skill detection,
 - **Dashboard** — readiness ring, documents, detected skills, projects, recent activity feed
 - **Premium UI** — glassmorphism, dark/light mode, orbiting-skill hero animation, scroll reveals, fully responsive, reduced-motion support
 
-## 📁 Folder structure
+##  Folder structure
 
 ```
 careerbash/
@@ -44,7 +44,7 @@ careerbash/
     └── *.html              # 9 pages
 ```
 
-## ⚙️ Setup (5 minutes)
+##  Setup (5 minutes)
 
 **1. Install dependencies**
 ```bash
@@ -69,14 +69,14 @@ npm start          # or: npm run dev  (auto-reload with nodemon)
 
 Open **http://localhost:3000** 🎉
 
-## 🧪 Quick demo flow
+##  Quick demo flow
 
 1. Sign up (watch the strength meter go green)
 2. On **Profile**: pick a career track → upload your resume PDF → paste your GitHub URL → hit **Analyze my skills**
 3. Open **Recommendations** to see your gap, ranked courses, and roadmap
 4. Run a **Mock Interview** and check your score land on the **Dashboard**
 
-## 🔒 Security notes
+##  Security notes
 
 - Passwords: bcrypt (12 rounds), never stored in plain text
 - Sessions: JWT in an `httpOnly` cookie (unreadable by page JS)
@@ -84,6 +84,6 @@ Open **http://localhost:3000** 🎉
 - Uploads: PDF-only mime filter, 5 MB cap, randomized filenames
 - All user input re-validated server-side; HTML output escaped client-side
 
-## 🛠️ Tech
+## Tech
 
 Node.js · Express · MySQL (mysql2) · bcryptjs · jsonwebtoken · multer · pdfjs-dist · vanilla HTML/CSS/JS (no frontend framework — everything hand-built)
